@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coleção — Game House BH</title>
+  <meta name="description" content="Consoles, jogos e acessórios da Game House BH. 10% off no PIX, 12x sem juros e Entrega Full em BH e região.">
+  <meta name="theme-color" content="#0A0710">
+  <link rel="icon" href="https://gamehousebh.com.br/cdn/shop/files/favicon_game_house_bh.png?width=64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.shopify.com">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500..700&family=Anybody:wdth,wght@50..150,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="colecao">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="app" id="topo">
+  <aside class="sidebar" id="sidebar" aria-label="Navegação principal" data-shell="sidebar"></aside>
+  <div class="scrim" data-drawer-close></div>
+
+  <div class="main-col">
+    <header class="topbar" data-shell="topbar"></header>
+
+    <main id="conteudo">
+      <nav class="crumbs" aria-label="Você está em" data-crumbs></nav>
+      <header class="col-hero" data-col-hero></header>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Filtrar por tipo" data-types></div>
+        <div class="toolbar-right">
+          <button class="chip" type="button" aria-pressed="false" data-semi hidden>Só seminovos</button>
+          <label class="sort">
+            <span>Ordenar</span>
+            <select data-sort aria-label="Ordenar produtos">
+              <option value="destaque">Destaques da casa</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="desconto">Maior desconto</option>
+            </select>
+            <svg aria-hidden="true"><use href="#i-chev-d"/></svg>
+          </label>
+        </div>
+      </div>
+
+      <p class="results-line" aria-live="polite" data-count></p>
+      <div class="grid" data-grid></div>
+      <div class="col-foot" data-col-foot></div>
+    </main>
+
+    <footer class="footer" data-shell="footer"></footer>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/colecao.js"></script>
+<script src="assets/js/aurora.js"></script>
+</body>
+</html>

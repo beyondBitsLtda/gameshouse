@@ -1,0 +1,118 @@
+/* Game House BH — banners de divulgação
+   Reaproveita os tokens e componentes do site (assets/css/style.css).
+   Tamanhos em px pensados para a menor dimensão = 1080. */
+
+html, body { margin: 0; background: #07040C; overflow: hidden; }
+body::before { display: none; }
+
+.poster {
+  position: relative; overflow: hidden; isolation: isolate;
+  container-type: size;
+  background: #07040C; color: var(--text);
+  font-family: var(--font);
+}
+.poster[data-theme="light"] { background: #EEE8DC; color: var(--ink); }
+.f-feed  { width: 1080px; height: 1350px; }
+.f-story { width: 1080px; height: 1920px; }
+.f-wide  { width: 1920px; height: 1080px; }
+
+/* camadas posicionadas pelo config */
+.z { position: absolute; }
+.poster .flute.is-live { animation: none; }
+.poster .sc { inset: 0; scale: 1; }
+.poster .t { clip-path: none; }
+.poster .t-back { z-index: 1; }
+.poster .cut { z-index: 3; }
+.poster .cut-ghost { z-index: 2; opacity: var(--go, .26); }
+.poster .t-front { z-index: 4; }
+
+/* véu para leitura do texto */
+.veil { position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: linear-gradient(0deg, rgba(7, 4, 12, .96) 0%, rgba(7, 4, 12, .78) 24%, rgba(7, 4, 12, 0) 52%); }
+.poster[data-theme="light"] .veil {
+  background: linear-gradient(0deg, rgba(238, 232, 220, .97) 0%, rgba(238, 232, 220, .8) 24%, rgba(238, 232, 220, 0) 52%); }
+.veil-top { position: absolute; inset: 0 0 auto 0; height: 220px; z-index: 5; pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 4, 12, .7), rgba(7, 4, 12, 0)); }
+.poster[data-theme="light"] .veil-top { background: linear-gradient(180deg, rgba(238, 232, 220, .7), rgba(238, 232, 220, 0)); }
+
+/* topo */
+.bn-top {
+  position: absolute; z-index: 9; left: 56px; right: 56px; top: 44px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  font: 650 19px/1.25 var(--font); font-stretch: 122%; letter-spacing: .08em; text-transform: uppercase;
+}
+.bn-top img { width: 132px; height: auto; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+.bn-top .mid { opacity: .85; text-align: center; }
+.bn-top .end { opacity: .85; text-align: right; }
+
+/* bloco de informação */
+.bn-info { position: absolute; z-index: 9; left: 56px; bottom: 150px; width: 820px; }
+.f-wide .bn-info { width: 720px; bottom: 150px; }
+.bn-info .eyebrow { font-size: 19px; gap: 14px; }
+.bn-info .pill { font-size: 17px; padding: 8px 14px; }
+.bn-logo { display: block; height: 120px; width: auto; margin-top: 20px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .4)); }
+.bn-logo.gow { height: 84px; }
+.bn-name { margin-top: 18px; font: 800 52px/1.05 var(--font); font-stretch: 90%; letter-spacing: -.01em; text-wrap: balance; }
+.bn-copy { margin-top: 14px; font: 500 28px/1.38 var(--font); font-stretch: 92%; opacity: .92; max-width: 780px; }
+.bn-price { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
+.bn-price s { flex-basis: 100%; font: 500 26px/1.2 var(--font); opacity: .6; margin-bottom: 6px; }
+.bn-price strong { font: 700 118px/.9 var(--font-x); color: var(--amber); letter-spacing: -.02em; }
+.bn-price em { font: 700 24px/1 var(--font); font-style: normal; font-stretch: 122%; letter-spacing: .08em; color: var(--amber); }
+.bn-price .off { align-self: center; padding: 8px 14px; border-radius: 999px; background: var(--violet); color: #fff; font: 700 26px/1 var(--font-x); }
+.bn-inst { margin-top: 10px; font: 500 26px/1.3 var(--font); font-stretch: 92%; opacity: .85; }
+.bn-cta { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.bn-cta b {
+  display: inline-flex; align-items: center; gap: 14px; height: 78px; padding: 0 34px; border-radius: 999px;
+  background: linear-gradient(180deg, #FFC66A, #FFA83C); color: var(--amber-ink);
+  font: 800 28px/1 var(--font); font-stretch: 96%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -3px 0 rgba(120, 60, 0, .25);
+}
+.bn-cta b svg { width: 30px; height: 30px; stroke-width: 2.2; }
+.bn-cta span { font: 600 24px/1.3 var(--font); font-stretch: 96%; opacity: .9; }
+.poster[data-theme="light"] .bn-cta b { background: var(--ink); color: var(--paper); box-shadow: none; }
+
+/* rodapé com conquistas */
+.bn-foot {
+  position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: 104px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 56px;
+  border-top: 1px solid color-mix(in oklab, currentColor 18%, transparent);
+  background: color-mix(in oklab, currentColor 4%, transparent);
+}
+.bn-foot ul { display: flex; gap: 30px; }
+.bn-foot li { display: flex; align-items: center; gap: 14px; font: 700 21px/1.15 var(--font); font-stretch: 100%; }
+.bn-foot .badge { --cut: 12px; width: 60px; height: 60px; }
+.bn-foot .badge > span { font-size: 19px; }
+.bn-foot .addr { text-align: right; font: 650 18px/1.4 var(--font); font-stretch: 122%; letter-spacing: .06em; text-transform: uppercase; opacity: .78; }
+
+/* cartões de seminovo (formato largo) */
+.snap {
+  position: absolute; z-index: 3; width: 340px; padding: 14px 14px 18px; border-radius: 20px;
+  background: #F4EFE6; color: var(--ink);
+  box-shadow: 0 40px 60px -30px rgba(0, 0, 0, .8);
+}
+.snap img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.snap .flag { position: absolute; left: 26px; top: 26px; }
+.snap b { display: block; margin-top: 14px; font: 700 26px/1 var(--font-x); text-transform: uppercase; }
+.snap .price { display: block; margin-top: 8px; font: 700 32px/1 var(--font-x); color: #B9741C; }
+
+/* tabela de preços do formato largo de consoles */
+.lineup { position: absolute; z-index: 9; right: 56px; bottom: 150px; display: grid; gap: 10px; width: 520px; }
+.lineup li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); font: 600 24px/1.2 var(--font); }
+.lineup b { font: 700 40px/1 var(--font-x); color: var(--amber); white-space: nowrap; }
+
+/* galeria (index.html) */
+.gal { overflow: auto; padding: 40px; font-family: var(--font); color: var(--text); }
+.gal h1 { font: 700 64px/1 var(--font-x); text-transform: uppercase; margin: 0 0 8px; }
+.gal p { color: var(--text-2); margin: 0 0 28px; }
+.gal-sec { margin: 40px 0 16px; font: 700 28px/1 var(--font-x); text-transform: uppercase; color: var(--amber); }
+.gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.gal-grid.wide { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
+.gal-grid a { display: block; color: var(--text-2); text-decoration: none; font-size: 13px; }
+.gal-grid img { width: 100%; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); margin-bottom: 8px; }
+
+/* stories: margem de segurança para a interface do Instagram */
+.f-story .bn-top { top: 150px; }
+.f-story .bn-info { bottom: 300px; }
+.f-story .bn-foot { bottom: 150px; border-bottom: 1px solid color-mix(in oklab, currentColor 18%, transparent); }
+.f-story .veil { background: linear-gradient(0deg, rgba(7, 4, 12, 1) 0%, rgba(7, 4, 12, .85) 26%, rgba(7, 4, 12, 0) 50%); }
+.f-story[data-theme="light"] .veil { background: linear-gradient(0deg, rgba(238, 232, 220, 1) 0%, rgba(238, 232, 220, .85) 26%, rgba(238, 232, 220, 0) 50%); }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banners de divulgação — Game House BH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500..700&family=Anybody:wdth,wght@50..150,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="banners.css">
+  <style>html, body { overflow: auto; }</style>
+</head>
+<body class="gal">
+  <h1>Banners de divulgação</h1>
+  <p>PNG prontos na pasta <code>png/</code>. Para editar um banner, mude o texto em <code>banners.js</code> e abra <code>banner.html?b=&lt;id&gt;</code>.</p>
+  <div id="gal"></div>
+  <script>
+    var groups = [
+      ['Feed 1080×1350', '', ['feed-gta-vi','feed-god-of-war','feed-resident-evil','feed-ps5-pro','feed-switch-2','feed-dualsense-edge','feed-mortal-kombat','feed-silent-hill-2']],
+      ['Stories 1080×1920', '', ['story-gta-vi','story-ps5-pro','story-resident-evil','story-switch-2']],
+      ['Capa 1920×1080', 'wide', ['capa-consoles','capa-seminovos']]
+    ];
+    document.getElementById('gal').innerHTML = groups.map(function (g) {
+      return '<h2 class="gal-sec">' + g[0] + '</h2><div class="gal-grid ' + g[1] + '">' +
+        g[2].map(function (id) {
+          return '<a href="png/' + id + '.png" target="_blank"><img src="png/' + id + '.png" alt="' + id + '" loading="lazy">' + id + '.png</a>';
+        }).join('') + '</div>';
+    }).join('');
+  </script>
+</body>
+</html>

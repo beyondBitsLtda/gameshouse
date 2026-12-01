@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Banner — Game House BH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500..700&family=Anybody:wdth,wght@50..150,300..900&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="banners.css">
+</head>
+<body>
+  <div id="poster" class="poster"></div>
+  <script src="../assets/js/data.js"></script>
+  <script>window.GH_GLASS_STATIC = 3.2;</script>
+  <script src="../assets/js/glass.js"></script>
+  <script src="../assets/js/core.js"></script>
+  <script src="banners.js"></script>
+  <script>
+    GH_renderBanner(document.getElementById('poster'), new URLSearchParams(location.search).get('b'));
+  </script>
+</body>
+</html>
